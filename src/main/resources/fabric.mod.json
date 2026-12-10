@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "advancement_weather_tracker",
+  "version": "1.0.0",
+  "name": "Advancement Weather Tracker",
+  "description": "A client-side weather HUD with a persistent thunderstorm warning.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.turbobee202.advancementweather.AdvancementWeatherClient"
+    ],
+    "modmenu": [
+      "dev.turbobee202.advancementweather.AdvancementWeatherModMenu"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.169.0",
+    "cloth-config": ">=26.3.161"
+  },
+  "suggests": {
+    "modmenu": ">=21.0.3"
+  }
+}
