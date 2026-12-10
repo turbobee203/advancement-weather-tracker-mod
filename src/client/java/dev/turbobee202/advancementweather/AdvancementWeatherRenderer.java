@@ -106,7 +106,13 @@ public final class AdvancementWeatherRenderer {
 
         int cursorY = y + config.padding;
         for (Row row : rows) {
-            graphics.text(font, row.text, x + config.padding, cursorY,
+            // Without prefixes, short values such as "Clear" and "Rain" should
+            // be centered inside the panel instead of appearing left-shifted
+            // because the panel has a minimum width or is sized by another row.
+            int textX = config.showPrefixes
+                    ? x + config.padding
+                    : x + (boxWidth - font.width(row.text)) / 2;
+            graphics.text(font, row.text, textX, cursorY,
                     parseColor(row.color, 0xFFFFFFFF), config.textShadow);
             cursorY += rowHeight;
         }
