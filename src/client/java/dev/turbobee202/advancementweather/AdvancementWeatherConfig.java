@@ -34,6 +34,7 @@ public final class AdvancementWeatherConfig {
     public boolean showDimensionLine = true;
     public boolean showOverworldWeatherInOtherDimensions = true;
     public boolean showLastSeenNote = true;
+    public boolean showPrefixes = true;
     public String weatherPrefix = "Weather: ";
     public String dimensionPrefix = "Dimension: ";
     public String overworldPrefix = "Overworld (last seen): ";
@@ -78,7 +79,10 @@ public final class AdvancementWeatherConfig {
     public String alertMessage = "A THUNDERSTORM HAS STARTED";
     public String alertDismissHint = "Dismiss with the key shown below, or wait for the storm to end.";
     public int alertPopupWidth = 380;
-    public int alertYOffset = -35;
+    public String alertBackgroundColor = "#101010";
+    public float alertBackgroundOpacity = 0.72f;
+    public boolean alertBorderEnabled = true;
+    public String alertBorderColor = "#606060";
     public String alertColor = "#FF3333";
     public String alertAccentColor = "#FFD83D";
 
@@ -158,7 +162,7 @@ public final class AdvancementWeatherConfig {
         backgroundOpacity = clamp(backgroundOpacity, 0.0f, 1.0f);
         thunderSoundVolume = clamp(thunderSoundVolume, 0.0f, 2.0f);
         alertPopupWidth = clamp(alertPopupWidth, 220, 900);
-        alertYOffset = clamp(alertYOffset, -1000, 1000);
+        alertBackgroundOpacity = clamp(alertBackgroundOpacity, 0.0f, 1.0f);
 
         titleText = text(titleText, "WEATHER", 48);
         weatherPrefix = text(weatherPrefix, "Weather: ", 40);
@@ -181,6 +185,8 @@ public final class AdvancementWeatherConfig {
         rainColor = color(rainColor, "#5599FF");
         thunderColor = color(thunderColor, "#FF5555");
         infoColor = color(infoColor, "#E0E0E0");
+        alertBackgroundColor = color(alertBackgroundColor, "#101010");
+        alertBorderColor = color(alertBorderColor, "#606060");
         alertColor = color(alertColor, "#FF3333");
         alertAccentColor = color(alertAccentColor, "#FFD83D");
     }

@@ -26,8 +26,7 @@ public final class AdvancementWeatherRenderer {
             renderWeatherPanel(graphics, client, config, snapshot);
         }
 
-        // The warning is intentionally independent of the ordinary HUD toggle and
-        // the vanilla HUD-hidden setting so a critical thunder warning stays visible.
+        // The warning remains independent of the ordinary HUD toggle and vanilla HUD-hidden setting.
         if (snapshot.alertVisible() && config.thunderAlertEnabled && config.showThunderPopup) {
             renderThunderAlert(graphics, client, config);
         }
@@ -43,18 +42,18 @@ public final class AdvancementWeatherRenderer {
 
         if (snapshot.currentDimensionHasWeather()) {
             AdvancementWeatherState.WeatherKind kind = snapshot.currentWeather();
-            rows.add(new Row(config.weatherPrefix + weatherLabel(kind, config), weatherColor(kind, config)));
+            rows.add(new Row(withPrefix(config.weatherPrefix, weatherLabel(kind, config), config.showPrefixes), weatherColor(kind, config)));
         } else {
-            rows.add(new Row(config.weatherPrefix + config.noLocalWeatherLabel, config.infoColor));
+            rows.add(new Row(withPrefix(config.weatherPrefix, config.noLocalWeatherLabel, config.showPrefixes), config.infoColor));
         }
 
         if (config.showDimensionLine) {
-            rows.add(new Row(config.dimensionPrefix + snapshot.dimensionName(), config.infoColor));
+            rows.add(new Row(withPrefix(config.dimensionPrefix, snapshot.dimensionName(), config.showPrefixes), config.infoColor));
         }
 
         if (!snapshot.inOverworld() && config.showOverworldWeatherInOtherDimensions) {
             if (snapshot.hasOverworldSample()) {
-                rows.add(new Row(config.overworldPrefix + weatherLabel(snapshot.lastOverworldWeather(), config),
+                rows.add(new Row(withPrefix(config.overworldPrefix, weatherLabel(snapshot.lastOverworldWeather(), config), config.showPrefixes),
                         weatherColor(snapshot.lastOverworldWeather(), config)));
                 if (config.showLastSeenNote) {
                     rows.add(new Row(config.lastSeenNote, config.infoColor));
@@ -113,56 +112,74 @@ public final class AdvancementWeatherRenderer {
 
     private static void renderThunderAlert(GuiGraphicsExtractor graphics, Minecraft client,
                                            AdvancementWeatherConfig config) {
-        int width = graphics.guiWidth();
-        int height = graphics.guiHeight();
-        int panelWidth = Math.max(1, Math.min(config.alertPopupWidth, width - 24));
-        int panelHeight = 112;
-        int left = (width - panelWidth) / 2;
-        int top = Math.max(12, Math.min(height - panelHeight - 12,
-                height / 2 - panelHeight / 2 + config.alertYOffset));
+        int screenWidth = graphics.guiWidth();
+        int screenHeight = graphics.guiHeight();
+        Font font = client.font;
+
+        int panelWidth = Math.max(1, Math.min(config.alertPopupWidth, screenWidth - 24));
+        int padding = Math.max(8, config.padding);
+        int lineHeight = font.lineHeight;
+        int lineGap = Math.max(3, config.lineSpacing + 4);
+        int panelHeight = padding * 2 + lineHeight * 4 + lineGap * 3;
+
+        // The popup is centered on both axes and does not inherit HUD anchor/offset settings.
+        int left = (screenWidth - panelWidth) / 2;
+        int top = Math.max(4, (screenHeight - panelHeight) / 2);
         int right = left + panelWidth;
         int bottom = top + panelHeight;
 
         if (config.dimScreenBehindAlert) {
-            graphics.fill(0, 0, width, height, 0x85000000);
+            graphics.fill(0, 0, screenWidth, screenHeight, 0x85000000);
         }
 
-        int alertColor = parseColor(config.alertColor, 0xFFFF3333);
-        int accentColor = parseColor(config.alertAccentColor, 0xFFFFD83D);
-        graphics.fill(left, top, right, bottom, 0xF0200808);
-        graphics.fill(left + 2, top + 2, right - 2, top + 25, alertColor);
-        graphics.fill(left + 2, bottom - 5, right - 2, bottom - 2, accentColor);
-
-        int borderColor = accentColor;
-        if (config.pulseAlertBorder && client.level != null) {
-            double pulse = 0.5 + 0.5 * Math.sin(client.level.getGameTime() * 0.55);
-            int alpha = 150 + (int) (105 * pulse);
-            borderColor = (alpha << 24) | (accentColor & 0x00FFFFFF);
-        }
-        graphics.outline(left, top, panelWidth, panelHeight, borderColor);
-        graphics.outline(left + 3, top + 3, panelWidth - 6, panelHeight - 6, alertColor);
-
-        String title = config.alertTitle;
-        String message = config.alertMessage;
-        String hint = config.alertDismissHint;
+        int textWidth = Math.max(1, panelWidth - padding * 2);
+        String title = ellipsize(font, config.alertTitle, textWidth);
+        String message = ellipsize(font, config.alertMessage, textWidth);
+        String hint = ellipsize(font, config.alertDismissHint, textWidth);
         String keyName = AdvancementWeatherClient.DISMISS_ALERT_KEY == null
                 ? "H"
                 : AdvancementWeatherClient.DISMISS_ALERT_KEY.getTranslatedKeyMessage().getString();
-        String keyLine = "Press " + keyName + " to dismiss";
-        int textWidth = Math.max(1, panelWidth - 24);
-        title = ellipsize(client.font, title, textWidth);
-        message = ellipsize(client.font, message, textWidth);
-        hint = ellipsize(client.font, hint, textWidth);
-        keyLine = ellipsize(client.font, keyLine, textWidth);
+        String keyLine = ellipsize(font, "Press " + keyName + " to dismiss", textWidth);
 
-        graphics.text(client.font, title,
-                (width - client.font.width(title)) / 2, top + 8, accentColor, true);
-        graphics.text(client.font, message,
-                (width - client.font.width(message)) / 2, top + 43, 0xFFFFFFFF, true);
-        graphics.text(client.font, hint,
-                (width - client.font.width(hint)) / 2, top + 66, 0xFFE7E7E7, true);
-        graphics.text(client.font, keyLine,
-                (width - client.font.width(keyLine)) / 2, top + 86, accentColor, true);
+        int background = withOpacity(
+                parseColor(config.alertBackgroundColor, 0xFF101010),
+                config.alertBackgroundOpacity
+        );
+        graphics.fill(left, top, right, bottom, background);
+
+        if (config.alertBorderEnabled) {
+            int borderColor = parseColor(config.alertBorderColor, 0xFF606060);
+            if (config.pulseAlertBorder && client.level != null) {
+                double pulse = 0.5 + 0.5 * Math.sin(client.level.getGameTime() * 0.55);
+                int originalAlpha = (borderColor >>> 24) & 0xFF;
+                int alpha = Math.round(originalAlpha * (0.55f + 0.45f * (float) pulse));
+                borderColor = (alpha << 24) | (borderColor & 0x00FFFFFF);
+            }
+            graphics.outline(left, top, panelWidth, panelHeight, borderColor);
+        }
+
+        int cursorY = top + padding;
+        graphics.text(font, title, (screenWidth - font.width(title)) / 2,
+                cursorY, parseColor(config.alertAccentColor, 0xFFFFD83D), true);
+        cursorY += lineHeight + lineGap;
+
+        graphics.text(font, message, (screenWidth - font.width(message)) / 2,
+                cursorY, parseColor(config.alertColor, 0xFFFF3333), true);
+        cursorY += lineHeight + lineGap;
+
+        graphics.text(font, hint, (screenWidth - font.width(hint)) / 2,
+                cursorY, 0xFFE7E7E7, true);
+        cursorY += lineHeight + lineGap;
+
+        graphics.text(font, keyLine, (screenWidth - font.width(keyLine)) / 2,
+                cursorY, parseColor(config.alertAccentColor, 0xFFFFD83D), true);
+    }
+
+    private static String withPrefix(String prefix, String label, boolean showPrefixes) {
+        if (!showPrefixes || prefix == null || prefix.isBlank()) return label;
+        String cleanPrefix = prefix.stripTrailing();
+        String cleanLabel = label == null ? "" : label.stripLeading();
+        return cleanPrefix.isEmpty() ? cleanLabel : cleanPrefix + " " + cleanLabel;
     }
 
     private static String weatherLabel(AdvancementWeatherState.WeatherKind kind, AdvancementWeatherConfig config) {

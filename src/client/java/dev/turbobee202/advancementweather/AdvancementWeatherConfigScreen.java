@@ -42,6 +42,8 @@ public final class AdvancementWeatherConfigScreen {
                 config.showLastSeenNote, true, value -> config.showLastSeenNote = value);
 
         ConfigCategory content = builder.getOrCreateCategory(Component.literal("HUD Content"));
+        addBoolean(content, entries, "Show prefixes", "Shows or hides the Weather, Dimension, and Overworld prefixes.",
+                config.showPrefixes, true, value -> config.showPrefixes = value);
         addString(content, entries, "Weather prefix", "Text placed before the current weather value.",
                 config.weatherPrefix, "Weather: ", value -> config.weatherPrefix = value);
         addString(content, entries, "Dimension prefix", "Text placed before the current dimension name.",
@@ -122,13 +124,19 @@ public final class AdvancementWeatherConfigScreen {
         addString(alert, entries, "Dismiss instructions", "Instruction line above the displayed dismiss key.",
                 config.alertDismissHint, "Dismiss with the key shown below, or wait for the storm to end.",
                 value -> config.alertDismissHint = value);
-        addInt(alert, entries, "Popup width", "Width of the center-screen warning panel.",
+        addInt(alert, entries, "Popup width", "Width of the centered warning panel.",
                 config.alertPopupWidth, 380, 220, 900, value -> config.alertPopupWidth = value);
-        addInt(alert, entries, "Popup vertical offset", "Moves the popup up or down from the center of the screen.",
-                config.alertYOffset, -35, -1000, 1000, value -> config.alertYOffset = value);
-        addString(alert, entries, "Popup red color", "Hex color for the warning header and inner border.",
+        addString(alert, entries, "Popup background color", "Hex color for the thunder popup background (#RRGGBB or #AARRGGBB).",
+                config.alertBackgroundColor, "#101010", value -> config.alertBackgroundColor = value);
+        addFloat(alert, entries, "Popup background opacity", "Background opacity from transparent (0) to opaque (1).",
+                config.alertBackgroundOpacity, 0.72f, 0.0f, 1.0f, value -> config.alertBackgroundOpacity = value);
+        addBoolean(alert, entries, "Enable popup border", "Draws an outline around the thunder popup.",
+                config.alertBorderEnabled, true, value -> config.alertBorderEnabled = value);
+        addString(alert, entries, "Popup border color", "Hex color for the thunder popup outline.",
+                config.alertBorderColor, "#606060", value -> config.alertBorderColor = value);
+        addString(alert, entries, "Popup alert text color", "Hex color for the main warning text.",
                 config.alertColor, "#FF3333", value -> config.alertColor = value);
-        addString(alert, entries, "Popup accent color", "Hex color for the warning border and emphasis text.",
+        addString(alert, entries, "Popup accent color", "Hex color for the popup title and dismiss key.",
                 config.alertAccentColor, "#FFD83D", value -> config.alertAccentColor = value);
 
         return builder.build();
