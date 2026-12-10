@@ -42,7 +42,7 @@ The project contains `.github/workflows/build.yml` to compile the mod using Java
 2. Upload the contents of this folder, including the hidden `.github` folder.
 3. Commit the files. The GitHub Actions build starts automatically.
 4. Open the repository's **Actions** tab, open the newest **Build Advancement Weather Tracker** run, and download the `advancement-weather-tracker-minecraft-26.3` artifact.
-5. Put `advancement-weather-tracker-1.0.0.jar` in your Minecraft `mods` folder alongside Fabric API and Cloth Config.
+5. Put `advancement-weather-tracker-1.0.1.jar` in your Minecraft `mods` folder alongside Fabric API and Cloth Config.
 
 ### Build locally
 
@@ -55,7 +55,7 @@ gradle --no-daemon --no-configuration-cache clean build
 On Windows, `build.bat` runs the same command. The output is:
 
 ```text
-build/libs/advancement-weather-tracker-1.0.0.jar
+build/libs/advancement-weather-tracker-1.0.1.jar
 ```
 
 ## Configuration

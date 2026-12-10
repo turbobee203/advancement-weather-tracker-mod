@@ -13,5 +13,5 @@ if errorlevel 1 (
 
 echo.
 echo BUILD SUCCESSFUL.
-echo JAR: build\libs\advancement-weather-tracker-1.0.0.jar
+echo JAR: build\libs\advancement-weather-tracker-1.0.1.jar
 endlocal

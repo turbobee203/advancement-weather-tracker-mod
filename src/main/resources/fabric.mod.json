@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "advancement_weather_tracker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Advancement Weather Tracker",
   "description": "A client-side weather HUD with a persistent thunderstorm warning.",
   "license": "MIT",

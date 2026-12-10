@@ -135,7 +135,7 @@ public final class AdvancementWeatherState {
         if (Level.OVERWORLD.equals(level.dimension())) return "Overworld";
         if (Level.NETHER.equals(level.dimension())) return "Nether";
         if (Level.END.equals(level.dimension())) return "The End";
-        return level.dimension().location().toString();
+        return level.dimension().identifier().toString();
     }
 
     public static void reset() {
