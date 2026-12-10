@@ -1,18 +1,22 @@
-Advancement Weather Tracker update patch (version 1.0.2)
+Advancement Weather Tracker update patch (version 1.0.3)
 
 This package contains replacement source files for the existing project.
 Copy the included src/ folder into the root of your project and allow it to overwrite
 those matching Java files. Replace gradle.properties with the included version, or
-change only mod_version from 1.0.1 to 1.0.2 in your existing file.
+change only mod_version from 1.0.2 to 1.0.3 in your existing file.
 
-Changes:
+Changes in this patch (includes the prior 1.0.2 updates):
 - Thunderstorm popup is centered horizontally and vertically on the screen.
 - Popup background color and opacity are configurable independently from the normal HUD.
 - Popup border can be enabled/disabled, with a configurable border color.
 - Existing pulse-border behavior remains available.
-- Prefixes now always have a single separating space before their labels, even if a
+- Prefixes always have a single separating space before their labels, even when a
   prefix is configured without a trailing space.
 - New Cloth Config toggle: HUD Content > Show prefixes.
+- New General toggle: Only show HUD during thunderstorms. When enabled, the persistent
+  weather panel is hidden during clear weather and ordinary rain. In dimensions without
+  local weather (such as the Nether or End), the panel follows the last Overworld thunder
+  state observed by this client. The separate thunderstorm alert popup is unaffected.
 
 After applying, run: gradle --no-daemon --no-configuration-cache clean build
 

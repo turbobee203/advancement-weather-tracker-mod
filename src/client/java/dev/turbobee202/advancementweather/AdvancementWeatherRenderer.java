@@ -19,7 +19,11 @@ public final class AdvancementWeatherRenderer {
         AdvancementWeatherConfig config = AdvancementWeatherConfig.INSTANCE;
         AdvancementWeatherState.Snapshot snapshot = AdvancementWeatherState.snapshot(client);
 
+        boolean thunderstormActive = snapshot.currentDimensionHasWeather()
+                ? snapshot.currentWeather() == AdvancementWeatherState.WeatherKind.THUNDER
+                : snapshot.hasOverworldSample() && snapshot.lastOverworldThundering();
         boolean hudVisible = config.hudEnabled
+                && (!config.thunderstormOnlyHud || thunderstormActive)
                 && (client.gui == null || !client.gui.hud.isHidden())
                 && !(config.hideHudWhenInMenus && client.gui != null && client.gui.screen() != null);
         if (hudVisible) {

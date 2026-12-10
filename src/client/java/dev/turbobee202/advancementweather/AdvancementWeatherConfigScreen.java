@@ -25,6 +25,9 @@ public final class AdvancementWeatherConfigScreen {
         ConfigCategory general = builder.getOrCreateCategory(Component.literal("General"));
         addBoolean(general, entries, "Enable weather HUD", "Turns the normal weather panel on or off.",
                 config.hudEnabled, true, value -> config.hudEnabled = value);
+        addBoolean(general, entries, "Only show HUD during thunderstorms",
+                "When enabled, the persistent weather panel is hidden unless the current dimension is thundering. In dimensions without local weather, it follows the last Overworld thunder state observed by this client.",
+                config.thunderstormOnlyHud, false, value -> config.thunderstormOnlyHud = value);
         addBoolean(general, entries, "Hide HUD in menus", "Hides the weather panel while a screen or menu is open.",
                 config.hideHudWhenInMenus, false, value -> config.hideHudWhenInMenus = value);
         addBoolean(general, entries, "Show title", "Displays the title at the top of the weather panel.",

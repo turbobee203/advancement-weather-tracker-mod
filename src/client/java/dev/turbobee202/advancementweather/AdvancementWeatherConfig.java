@@ -28,6 +28,7 @@ public final class AdvancementWeatherConfig {
 
     // General and content.
     public boolean hudEnabled = true;
+    public boolean thunderstormOnlyHud = false;
     public boolean hideHudWhenInMenus = false;
     public boolean showTitle = true;
     public String titleText = "WEATHER";
