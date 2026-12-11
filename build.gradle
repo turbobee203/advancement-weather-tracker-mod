@@ -23,9 +23,11 @@ loom {
 
 repositories {
     maven { url = 'https://maven.fabricmc.net/' }
-    mavenCentral()
+    // Cloth Config is published on Shedaniel's Maven, not Maven Central.
+    // Keep it before Maven Central so resolution does not hit Central's rate limit first.
     maven { url = 'https://maven.shedaniel.me/' }
     maven { url = 'https://maven.terraformersmc.com/releases/' }
+    mavenCentral()
 }
 
 dependencies {
