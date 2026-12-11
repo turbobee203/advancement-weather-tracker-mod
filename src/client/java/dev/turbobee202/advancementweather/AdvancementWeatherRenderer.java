@@ -1,6 +1,5 @@
 package dev.turbobee202.advancementweather;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -12,7 +11,7 @@ public final class AdvancementWeatherRenderer {
     private AdvancementWeatherRenderer() {
     }
 
-    public static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public static void render(GuiGraphicsExtractor graphics) {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.level == null) return;
 

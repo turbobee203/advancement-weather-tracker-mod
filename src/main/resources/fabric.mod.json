@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "advancement_weather_tracker",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "name": "Advancement Weather Tracker",
   "description": "A client-side weather HUD with a persistent thunderstorm warning.",
   "license": "MIT",
@@ -16,12 +16,12 @@
   },
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "~26.3",
+    "minecraft": "~26.4",
     "java": ">=25",
-    "fabric-api": ">=0.169.0",
-    "cloth-config": ">=26.3.161"
+    "fabric-api": ">=0.169.3",
+    "cloth-config": ">=26.4.162"
   },
   "suggests": {
-    "modmenu": ">=21.0.3"
+    "modmenu": ">=22.0.0-rc.1"
   }
 }
