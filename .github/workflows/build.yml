@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   build:
-    name: Build Minecraft 26.3 mod
+    name: Build Minecraft 26.4 mod
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -24,7 +24,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.8.2'
+          gradle-version: '9.8.0'
 
       - name: Clean and build
         run: gradle --no-daemon --no-configuration-cache clean build
@@ -32,7 +32,7 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: advancement-weather-tracker-minecraft-26.3
+          name: advancement-weather-tracker-minecraft-26.4
           path: build/libs/advancement-weather-tracker-*.jar
           if-no-files-found: error
           retention-days: 14
