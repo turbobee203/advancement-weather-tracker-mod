@@ -2,6 +2,7 @@ package dev.turbobee202.advancementweather;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.Level;
 
@@ -85,7 +86,11 @@ public final class AdvancementWeatherState {
         alertVisible = config.showThunderPopup;
         if (config.playThunderSound && config.thunderSoundVolume > 0.0f) {
             client.getSoundManager().play(
-                    SimpleSoundInstance.forUI(SoundEvents.LIGHTNING_BOLT_THUNDER, config.thunderSoundVolume)
+                    SimpleSoundInstance.forUI(
+                            Holder.direct(SoundEvents.LIGHTNING_BOLT_THUNDER),
+                            1.0f,
+                            config.thunderSoundVolume
+                    )
             );
         }
     }
